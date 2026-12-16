@@ -1,21 +1,14 @@
-"""The Fridge Texts at 3AM - one line from the fridge."""
+"""Fridge texting its owner at 3 a.m. - make.fun entry."""
 
 import os
+from pathlib import Path
 
-# The fridge has watched this happen every night this week, and it is done being polite about it.
-ENTRY = "You opened me six times tonight. The answer is still cheese."
+# The fridge has watched this exact scene repeat all night long.
+fridge_message = "You opened me six times tonight. The answer is still cheese."
 
+assert "\n" not in fridge_message, "entry must stay on one line"
+assert len(fridge_message) <= 140, "entry is over the character limit"
 
-def write_entry():
-    # One line only, and it must fit the bounty's limit.
-    assert "\n" not in ENTRY
-    assert 0 < len(ENTRY) <= 140
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-
-
-if __name__ == "__main__":
-    write_entry()
+destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+destination.mkdir(parents=True, exist_ok=True)
+(destination / "entry.txt").write_text(fridge_message, encoding="utf-8")
